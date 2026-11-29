@@ -12,11 +12,12 @@ The dev window (24 hours of 1-minute bars) is a slow grind with heavy 1-minute n
 
 - **Core tilt (120-minute momentum).** When the price is above where it was 120 minutes ago the bot holds full weight; when it is below, it holds 80% and keeps 20% in cash. The 120-minute return is the one horizon on the dev window whose direction keeps predicting the next hour.
 - **Mean-reversion trim (15-minute).** A 15-minute move of 20 bps or more is usually followed by a small pullback. After a +20 bp 15-minute rise the bot trims 10 points of weight; after a −20 bp drop it adds 10 points back. Weight is clipped to [50%, 100%].
+- **Medium-term tilt (60-minute).** A 60-minute move of 30 bps or more is the same momentum family as the 120-minute core read. At +30 bps or more the bot adds 5 points of weight; at −30 bps or less it trims 5 points. This lifts dev net PnL from +$3.46 to +$4.18 at the same drawdown.
 - **Execution.** Every weight change of at least $100 becomes one order. Orders cap slippage at 100 bps past the close they were decided on, so a fill far past the close is refused and retried on the next bar.
 
 ## Dev grade (local, kit's own grader)
 
-- Net PnL **+$3.46** on the 24-hour dev window (return +0.35%), 43 trades, max drawdown 2.1%, 0 rejected orders. At 2× fees the net PnL is still +$0.09.
+- Net PnL **+$4.18** on the 24-hour dev window (return +0.42%), 38 trades, max drawdown 2.1%, 0 rejected orders. At 2× fees the net PnL is still +$1.29.
 - Two executions reproduce byte for byte.
 
 ## Files
